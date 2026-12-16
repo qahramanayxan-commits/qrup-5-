@@ -1,0 +1,5 @@
+y, X = p["Düyü (1 kq)"].values, pd.DataFrame({"ay_no": range(1, 37)})
+model = LinearRegression().fit(X[:30], y[:30])
+mt, mn = mae(y[30:], model.predict(X[30:])), mae(y[30:], [y[29]] * 6)   # trend və naiv baza
+hokm = "daha dəqiqdir" if mt < 0.9 * mn else "təxminən eynidir" if mt <= 1.1 * mn else "zəifdir"
+print(f"MAE trend {mt:.3f}, naiv {mn:.3f}; aylıq artım {model.coef_[0]:.3f} AZN; trend naivdən {hokm}.")
